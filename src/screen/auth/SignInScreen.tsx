@@ -1,28 +1,34 @@
-import { View, Text, StyleSheet, Image } from "react-native"
+import { View, Text, StyleSheet, Image, ActivityIndicator } from "react-native"
 import AppSaveView from "../../components/views/AppSaveView"
 import { sharedPaddingHorizontal } from "../../styles/sharedStyles"
 import { IMAGES } from "../../constants/images-paths"
 import { s, vs } from 'react-native-size-matters'
 import AppTextInput from "../../components/inputs/AppTextInput"
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import AppText from "../../components/texts/AppText"
 import AppButton from "../../components/buttons/AppButton"
 import { AppColors } from "../../styles/colors"
 import { useNavigation } from '@react-navigation/native';
+import { SafeAreaView } from 'react-native-safe-area-context'
+
 
 const SingInScreen = () => {
     const [email, setEmail] = useState<string>("");
     const [password, setPassword] = useState<string>("");
+    const [fontsLoaded, setFontsLoaded] = useState(false);
     const navigation = useNavigation()
+   
+    
+
     return (
-        <AppSaveView style={styles.container}>
+        <SafeAreaView style={styles.container}>
             <Image source={IMAGES.appLogo} style={styles.logo} />
             <AppTextInput placeholder="Email" onChangeText={setEmail} />
             <AppTextInput placeholder="Password" onChangeText={setPassword} secureTextEntry />
             <AppText style={styles.appName}>Smart E-Commerce</AppText>
-            <AppButton title="Login"  onPress={()=> navigation.navigate("MainAppBottomTabs")}/>
-            <AppButton title="Sign Up" style={styles.registerButton} textColor={AppColors.primary} onPress={()=> navigation.navigate("SingUpScreen")}/>
-        </AppSaveView>
+            <AppButton title="Login" onPress={() => navigation.navigate("MainAppBottomTabs")} />
+            <AppButton title="Sign Up" style={styles.registerButton} textColor={AppColors.primary} onPress={() => navigation.navigate("SingUpScreen")} />
+        </SafeAreaView >
     )
 }
 export default SingInScreen

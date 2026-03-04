@@ -2,12 +2,12 @@ import React, { FC, ReactNode } from 'react';
 import { Text, StyleSheet, TextStyle, TextProps, SafeAreaView, Platform, StatusBar, View, ViewStyle } from 'react-native'
 import { s } from 'react-native-size-matters'
 import { AppColors } from '../../styles/colors';
-
+import { SafeAreaProvider } from "react-native-safe-area-context";
 
 
 interface AppSaveViewProps{
     children : ReactNode
-    style : ViewStyle
+    style? : ViewStyle
 }
 
 

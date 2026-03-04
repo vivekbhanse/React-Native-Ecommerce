@@ -2,6 +2,7 @@ import { FC } from 'react';
 import { Text, StyleSheet, TextStyle, TextProps } from 'react-native'
 import {s} from 'react-native-size-matters'
 import { AppColors } from '../../styles/colors';
+import { AppFonts } from '../../constants/AppFonts';
 
 
 interface AppTextProps extends TextProps{
@@ -22,10 +23,12 @@ export default AppText
 const styles = StyleSheet.create({
     bold: {
         fontSize: s(18),
-        color: AppColors.black
+        color: AppColors.black,
+        fontFamily:AppFonts.Bold
     },
     medium: {
         fontSize: s(16),
-        color: AppColors.black
+        color: AppColors.black,
+        fontFamily:AppFonts.Medium
     }
 })

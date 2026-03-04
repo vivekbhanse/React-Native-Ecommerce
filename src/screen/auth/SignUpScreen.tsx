@@ -9,6 +9,7 @@ import AppText from "../../components/texts/AppText"
 import AppButton from "../../components/buttons/AppButton"
 import { AppColors } from "../../styles/colors"
 import { useNavigation } from '@react-navigation/native';
+import {SafeAreaView } from 'react-native-safe-area-context'
 
 const SingUpScreen = () => {
     const [email, setEmail] = useState<string>("");
@@ -16,7 +17,7 @@ const SingUpScreen = () => {
     const [usename, setUserName] = useState<string>("")
         const navigation = useNavigation()
     return (
-        <AppSaveView style={styles.container}>
+        <SafeAreaView  style={styles.container}>
             <Image source={IMAGES.appLogo} style={styles.logo} />
             <AppTextInput placeholder="User Name" onChangeText={setUserName} />
             <AppTextInput placeholder="Email" onChangeText={setEmail} />
@@ -24,7 +25,7 @@ const SingUpScreen = () => {
             <AppText style={styles.appName}>Smart E-Commerce</AppText>
             <AppButton title="Create new account" />
             <AppButton title="Go to Sign In" style={styles.signInButton} textColor={AppColors.primary} onPress={()=> navigation.navigate("SignInScreen")} />
-        </AppSaveView>
+        </SafeAreaView >
     )
 }
 export default SingUpScreen

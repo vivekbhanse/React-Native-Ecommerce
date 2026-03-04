@@ -9,16 +9,17 @@ import AppText from "../../components/texts/AppText"
 import AppButton from "../../components/buttons/AppButton"
 import { AppColors } from "../../styles/colors"
 import { useNavigation } from '@react-navigation/native';
-
+import HomeHeader from "../../components/headers/HomeHeader"
+import { SafeAreaView  } from "react-native-safe-area-context";
 const ProfileScreen = () => {
     const [email, setEmail] = useState<string>("");
     const [password, setPassword] = useState<string>("");
     const [usename, setUserName] = useState<string>("")
         const navigation = useNavigation()
     return (
-        <AppSaveView style={styles.container}>
-           
-        </AppSaveView>
+        <SafeAreaView  >
+            <HomeHeader />
+        </SafeAreaView >
     )
 }
 export default ProfileScreen
