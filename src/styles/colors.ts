@@ -1,5 +1,5 @@
 export const AppColors = {
-  primary: "#000",
+  primary: "purple",
   white: "#fff",
   black:"#000",
   lightGray:"#f0f0f0",
