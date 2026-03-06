@@ -116,7 +116,7 @@ const styles = StyleSheet.create({
   centerButtonActive: {
     // position: "absolute",
     alignSelf: "center",
-    backgroundColor: AppColors.black,
+    backgroundColor: AppColors.primary,
     width: s(50),
     height: s(50),
     borderRadius: s(30),

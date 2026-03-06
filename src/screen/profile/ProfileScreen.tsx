@@ -11,6 +11,7 @@ import { AppColors } from "../../styles/colors"
 import { useNavigation } from '@react-navigation/native';
 import HomeHeader from "../../components/headers/HomeHeader"
 import { SafeAreaView  } from "react-native-safe-area-context";
+import ProfileSectionButton from "../../components/buttons/ProfileSectionButton"
 const ProfileScreen = () => {
     const [email, setEmail] = useState<string>("");
     const [password, setPassword] = useState<string>("");
@@ -19,6 +20,12 @@ const ProfileScreen = () => {
     return (
         <SafeAreaView  >
             <HomeHeader />
+            <AppText varient="bold" style={{fontSize:s(18), marginTop:s(10)}}> Hello, Vivek</AppText>
+            <View style={{paddingHorizontal:sharedPaddingHorizontal}}>
+            <ProfileSectionButton title={"My Order"}/>
+            <ProfileSectionButton title={"Language"}/>
+            <ProfileSectionButton title={"Logout"}/>
+            </View>
         </SafeAreaView >
     )
 }
