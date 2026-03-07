@@ -61,7 +61,7 @@ const CustomTabBar = ({
             <Text
               style={{
                 color: isFocused ? "#fff" : AppColors.primary,
-                fontSize: s(11),
+                fontSize: s(10),
                 marginTop: vs(3),
               }}
             >
@@ -97,7 +97,7 @@ const styles = StyleSheet.create({
   activeTab: {
     backgroundColor: AppColors.primary,
     borderRadius: s(25),
-    paddingHorizontal: s(18),
+    paddingHorizontal: s(12),
   },
 
   // 🔥 Floating Middle Button

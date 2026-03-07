@@ -22,7 +22,9 @@ const ProfileScreen = () => {
             <HomeHeader />
             <AppText varient="bold" style={{fontSize:s(18), marginTop:s(10)}}> Hello, Vivek</AppText>
             <View style={{paddingHorizontal:sharedPaddingHorizontal}}>
-            <ProfileSectionButton title={"My Order"}/>
+            <ProfileSectionButton title={"My Order"} onPress={()=>
+                navigation.navigate("MyOrdersScreen")
+            }/>
             <ProfileSectionButton title={"Language"}/>
             <ProfileSectionButton title={"Logout"}/>
             </View>

@@ -16,14 +16,9 @@ import { IS_ANDROID, IS_IOS } from "../../constants/Constants"
 const CheckoutScreen = () => {
 
     const navigation = useNavigation()
-
-
-
     return (
         <SafeAreaView style={styles.container}>
             <View style={{paddingHorizontal:sharedPaddingHorizontal}}>
-
-            
             <View style={styles.inputContainer}>
                 <AppTextInput placeholder="Full Name"></AppTextInput>
                 <AppTextInput keyboardType="number-pad" maxLength={(10)} placeholder="Phone Number"></AppTextInput>
