@@ -10,13 +10,14 @@ import AppText from "../texts/AppText";
 interface CartItemProps {
   title: string;
   price: string | number;
+  itemCount: string | number;
   image: string;
   onDelete: () => void;
   onIncrease :() =>void;
   onDecrease : () => void;
 }
 
-const CartItem: React.FC<CartItemProps> = ({ title, price, image, onDelete, onIncrease , onDecrease }) => {
+const CartItem: React.FC<CartItemProps> = ({ title, price, image,itemCount, onDelete, onIncrease , onDecrease }) => {
   return (
     <View style={styles.container}>
       
@@ -33,7 +34,7 @@ const CartItem: React.FC<CartItemProps> = ({ title, price, image, onDelete, onIn
         <Pressable style={styles.iconButton} onPress={onIncrease}>
           <FontAwesome name='plus' size={s(10)} color={AppColors.primary}/>
         </Pressable>
-        <AppText style={styles.textQty}>1</AppText>
+        <AppText style={styles.textQty}>{itemCount}</AppText>
         <Pressable style={styles.iconButton} onPress={onDecrease}>
           <FontAwesome name='minus' size={s(10)} color={AppColors.primary}/>
         </Pressable>

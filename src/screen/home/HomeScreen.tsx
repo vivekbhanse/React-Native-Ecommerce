@@ -7,7 +7,10 @@ import { AppFonts } from "../../constants/AppFonts";
 import ProductCards from "../../components/cards/ProductCards";
 import { products } from "../../data/products";
 import { s, vs } from 'react-native-size-matters'
+import { useDispatch } from "react-redux";
+import { addItemToCart } from "../../store/reducers/cartSlice";
 const HomeScreen = () => {
+    const dispatch = useDispatch()
     return (
         <SafeAreaView  >
             <HomeHeader />
@@ -23,7 +26,7 @@ const HomeScreen = () => {
                             image={item.imageURL}
                             title={item.title}
                             price={item.price.toString()}
-                            addToCardPress={() => console.log("Added:", item.title)}
+                            addToCardPress={() => {dispatch(addItemToCart(item))}}
                         />
                     )}
                     showsVerticalScrollIndicator={false}

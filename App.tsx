@@ -12,6 +12,9 @@ import AuthStack from './src/navigation/AuthNavigation';
 import { NavigationContainer } from '@react-navigation/native';
 import MainAppStack from './src/navigation/MainAppStack';
 import * as Font from "expo-font";
+import { Provider } from 'react-redux';
+import { store } from './src/store/store';
+
 export default function App() {
   const [email, setEmail] = useState<string>("");
   const [fontsLoaded, setFontsLoaded] = useState(false);
@@ -34,10 +37,11 @@ export default function App() {
     // <>
     //   <FlashMessage position={"top"} />
     //   <AppSaveView style={styles.container}>
-    <NavigationContainer>
-      <MainAppStack />
-    </NavigationContainer>
-
+    <Provider store={store}>
+      <NavigationContainer>
+        <MainAppStack />
+      </NavigationContainer>
+    </Provider>
     // </AppSaveView>
     // </>
   );

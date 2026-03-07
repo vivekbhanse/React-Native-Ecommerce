@@ -12,40 +12,61 @@ import { s, vs } from "react-native-size-matters";
 import CartItem from "../../components/cart/CartItem";
 import TotalView from "../../components/cart/TotalView";
 import AppButton from "../../components/buttons/AppButton";
+import { useDispatch, useSelector } from "react-redux";
+import { RootState } from "../../store/store";
+import { clearCart, decreaseQty, increaseQty, removeItemFromCart } from "../../store/reducers/cartSlice";
+import { shipping, taxes } from "../../constants/Constants";
 
 const CartScreen = () => {
-
-const navigation = useNavigation()
+  const dispatch = useDispatch()
+  const navigation = useNavigation()
+  const { items } = useSelector((state: RootState) => state.cartSlice)
+  const totalproductPriceSun = items.reduce((acc, item) => acc + item.sum, 0)
+  const orderTotal = totalproductPriceSun + shipping + taxes
+  console.log(items)
   return (
     <SafeAreaView style={styles.safeArea}>
       <HomeHeader />
 
       <View style={styles.container}>
+        {
+          items.length > 0 ?
+            <View>
+              <FlatList
+                data={items}
+                keyExtractor={(item) => item.id.toString()}
+                renderItem={({ item }) => (
+                  <CartItem
+                    image={item.imageURL}
+                    title={item.title}
+                    price={item.sum.toString()}
+                    itemCount={item.qty}
+                    onDelete={() => { dispatch(removeItemFromCart(item.id)) }}
+                    onDecrease={() => { dispatch(decreaseQty(item.id)) }}
+                    onIncrease={() => { dispatch(increaseQty(item.id)) }}
+                  />
+                )}
+                showsVerticalScrollIndicator={false}
+                contentContainerStyle={{
+                  // paddingHorizontal: s(10),
+                }}
+                ItemSeparatorComponent={() => (
+                  <View style={{ height: s(10) }} />
+                )}
+              />
+              <View>
+                <TotalView sumOrder={orderTotal} orderTotal={totalproductPriceSun} />
+                {/* <AppButton title="Continue" onPress={() =>navigation.navigate("CheckoutScreen")} /> */}
+                <AppButton title="Continue" onPress={() => navigation.navigate("CheckoutScreen")} />
+              </View>
+            </View>
+            :
+            <EmptyCart />
+        }
+
+
         {/* <EmptyCart /> */}
-        <FlatList
-          data={products}
-          keyExtractor={(item) => item.id.toString()}
-          renderItem={({ item }) => (
-            <CartItem
-              image={item.imageURL}
-              title={item.title}
-              price={item.price.toString()}
-              onDelete={() => console.log("Deleted:", item.title)}
-            />
-          )}
-          showsVerticalScrollIndicator={false}
-          contentContainerStyle={{
-            // paddingHorizontal: s(10),
-          }}
-          ItemSeparatorComponent={() => (
-            <View style={{ height: s(10) }} />
-          )}
-        />
-        <View>
-          <TotalView sumOrder={1234} orderTotal={12345} />
-          {/* <AppButton title="Continue" onPress={() =>navigation.navigate("CheckoutScreen")} /> */}
-             <AppButton title="Continue" onPress={() => navigation.navigate("CheckoutScreen")} />
-        </View>
+
 
       </View>
     </SafeAreaView>
