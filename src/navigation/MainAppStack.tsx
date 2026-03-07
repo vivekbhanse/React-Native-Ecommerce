@@ -13,7 +13,7 @@ export default function MainAppStack() {
         <Stack.Navigator screenOptions={{headerShown:false}}>
             <Stack.Screen name='AuthStack' component={AuthStack} />
             <Stack.Screen name='MainAppBottomTabs' component={MainAppBottomTabs} />
-            <Stack.Screen name='CheckoutScreen' component={CheckoutScreen} options={{headerShown:true , title:"Checkout Screen"}} />
+            <Stack.Screen name='CheckoutScreen' component={CheckoutScreen} options={{headerShown:true , title:"Checkout Details"}} />
               <Stack.Screen name='MyOrdersScreen' component={MyOrdersScreen} options={{headerShown:true , title:"My Orders"}} />
         </Stack.Navigator>
     )
