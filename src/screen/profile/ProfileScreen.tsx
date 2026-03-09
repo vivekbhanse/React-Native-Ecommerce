@@ -1,56 +1,71 @@
-import { View, Text, StyleSheet, Image } from "react-native"
-import AppSaveView from "../../components/views/AppSaveView"
-import { sharedPaddingHorizontal } from "../../styles/sharedStyles"
-import { IMAGES } from "../../constants/images-paths"
-import { s, vs } from 'react-native-size-matters'
-import AppTextInput from "../../components/inputs/AppTextInput"
-import { useState } from "react"
-import AppText from "../../components/texts/AppText"
-import AppButton from "../../components/buttons/AppButton"
-import { AppColors } from "../../styles/colors"
-import { useNavigation } from '@react-navigation/native';
-import HomeHeader from "../../components/headers/HomeHeader"
-import { SafeAreaView  } from "react-native-safe-area-context";
-import ProfileSectionButton from "../../components/buttons/ProfileSectionButton"
+import React, { useState } from "react";
+import { View, StyleSheet } from "react-native";
+import { useNavigation } from "@react-navigation/native";
+import { s } from "react-native-size-matters";
+import { SafeAreaView } from "react-native-safe-area-context";
+
+import { sharedPaddingHorizontal } from "../../styles/sharedStyles";
+import { AppColors } from "../../styles/colors";
+
+import HomeHeader from "../../components/headers/HomeHeader";
+import AppText from "../../components/texts/AppText";
+import ProfileSectionButton from "../../components/buttons/ProfileSectionButton";
+import ProgressDialog from "../../components/headers/ProgressDialog";
+
+import { logoutUser } from "../../components/utils/logoutUser";
+
 const ProfileScreen = () => {
-    const [email, setEmail] = useState<string>("");
-    const [password, setPassword] = useState<string>("");
-    const [usename, setUserName] = useState<string>("")
-        const navigation = useNavigation()
-    return (
-        <SafeAreaView  >
-            <HomeHeader />
-            <AppText varient="bold" style={{fontSize:s(18), marginTop:s(10)}}> Hello, Vivek</AppText>
-            <View style={{paddingHorizontal:sharedPaddingHorizontal}}>
-            <ProfileSectionButton title={"My Order"} onPress={()=>
-                navigation.navigate("MyOrdersScreen")
-            }/>
-            <ProfileSectionButton title={"Language"}/>
-            <ProfileSectionButton title={"Logout"}/>
-            </View>
-        </SafeAreaView >
-    )
-}
-export default ProfileScreen
+  const navigation = useNavigation();
+  const [loading, setLoading] = useState(false);
+
+  const userName = "Vivek";
+
+  const handleLogout = async () => {
+    setLoading(true);
+    const success = await logoutUser();
+    setLoading(false);
+
+    if (success) {
+      // Make sure the screen name matches your stack navigator exactly
+      navigation.reset({
+        index: 0,
+        routes: [{ name: "SingInScreen" }], 
+      });
+    }
+  };
+
+  return (
+    <SafeAreaView style={styles.container}>
+      <HomeHeader />
+
+      <AppText varient="bold" style={styles.greeting}>
+        Hello, {userName}
+      </AppText>
+
+      <View style={{ paddingHorizontal: sharedPaddingHorizontal }}>
+        <ProfileSectionButton
+          title="My Orders"
+          onPress={() => navigation.navigate("MyOrdersScreen")}
+        />
+        <ProfileSectionButton title="Language" />
+        <ProfileSectionButton title="Logout" onPress={handleLogout} />
+      </View>
+
+      <ProgressDialog visible={loading} message="Logging out..." />
+    </SafeAreaView>
+  );
+};
+
+export default ProfileScreen;
 
 const styles = StyleSheet.create({
-    container: {
-        alignItems: 'center',
-        paddingHorizontal: sharedPaddingHorizontal
-    },
-    logo: {
-        height: s(150),
-        width: s(150),
-        marginBottom: vs(30)
-    },
-    appName: {
-        fontSize: s(16),
-        marginBottom: vs(15)
-    },
-    signInButton: {
-        backgroundColor: AppColors.white,
-        borderWidth: 1,
-        marginTop: vs(15),
-        borderColor: AppColors.primary
-    }
-})
+  container: {
+    flex: 1,
+    backgroundColor: AppColors.white,
+  },
+  greeting: {
+    fontSize: s(18),
+    marginTop: s(10),
+    marginLeft: sharedPaddingHorizontal,
+  },
+});

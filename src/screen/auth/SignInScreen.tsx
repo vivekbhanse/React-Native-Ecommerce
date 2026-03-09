@@ -15,9 +15,12 @@ import { signInWithEmailAndPassword } from "firebase/auth";
 import { showMessage } from "react-native-flash-message";
 import { auth } from "../../config/firebase";
 import FlashMessage from "react-native-flash-message";
+import { useState } from "react";
+import ProgressDialog from "../../components/headers/ProgressDialog";
+import ExitAppHandler from "../../navigation/ExitAppHandler";
 const SingInScreen = () => {
   const navigation = useNavigation();
-
+  const [loading, setLoading] = useState(false);
   type FormData = {
     email: string;
     password: string;
@@ -32,6 +35,7 @@ const SingInScreen = () => {
 
   const onSubmit = async (data: FormData) => {
     try {
+      setLoading(true);
       const userCredentials = await signInWithEmailAndPassword(
         auth,
         data.email,
@@ -43,7 +47,10 @@ const SingInScreen = () => {
       console.log("User UID:", user.uid);
       console.log("User Email:", user.email);
 
-      navigation.navigate("MainAppBottomTabs");
+      navigation.reset({
+        index: 0,   // not allow to back screen
+        routes: [{ name: "MainAppBottomTabs" }],
+      });
 
     } catch (error: any) {
 
@@ -79,17 +86,20 @@ const SingInScreen = () => {
 
       }
       console.log("Error : " + message)
-       showMessage({
+      showMessage({
         message,
         type: "danger",
         icon: "danger",
         duration: 3000,
       });
+    } finally {
+      setLoading(false);
     }
   };
   return (
     <SafeAreaView style={styles.container}>
-       <FlashMessage position="center" />
+       {/* <ExitAppHandler enableExitAlert={true} /> */}
+      <FlashMessage position="center" />
       <Image source={IMAGES.appLogo} style={styles.logo} />
 
       {/* Email */}
@@ -130,8 +140,9 @@ const SingInScreen = () => {
         title="Sign Up"
         style={styles.registerButton}
         textColor={AppColors.primary}
-        onPress={() => navigation.navigate("SingUpScreen")}
+        onPress={() => navigation.replace("SingUpScreen")}
       />
+      <ProgressDialog visible={loading} message="Logging in..." />
     </SafeAreaView>
   );
 };

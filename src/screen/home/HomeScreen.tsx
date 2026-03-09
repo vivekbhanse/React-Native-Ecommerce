@@ -9,10 +9,15 @@ import { products } from "../../data/products";
 import { s, vs } from 'react-native-size-matters'
 import { useDispatch } from "react-redux";
 import { addItemToCart } from "../../store/reducers/cartSlice";
+import ExitAppHandler from "../../navigation/ExitAppHandler";
 const HomeScreen = () => {
+        
+
+
     const dispatch = useDispatch()
     return (
         <SafeAreaView  >
+             {/* <ExitAppHandler enableExitAlert={true} /> */}
             <HomeHeader />
             <View style={{paddingBottom:s(90)}}>
 
