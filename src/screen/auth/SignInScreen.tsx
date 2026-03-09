@@ -10,19 +10,86 @@ import AppText from "../../components/texts/AppText";
 import AppButton from "../../components/buttons/AppButton";
 import AppTextInputController from "../../components/inputs/AppTextInputController";
 import { AppColors } from "../../styles/colors";
+import { signInWithEmailAndPassword } from "firebase/auth";
 
+import { showMessage } from "react-native-flash-message";
+import { auth } from "../../config/firebase";
+import FlashMessage from "react-native-flash-message";
 const SingInScreen = () => {
   const navigation = useNavigation();
 
-  const { control, handleSubmit } = useForm();
-
-  const onSubmit = (data: any) => {
-    console.log(data);
-    navigation.navigate("MainAppBottomTabs");
+  type FormData = {
+    email: string;
+    password: string;
   };
 
+  const { control, handleSubmit } = useForm<FormData>({
+    defaultValues: {
+      email: "",
+      password: "",
+    },
+  });
+
+  const onSubmit = async (data: FormData) => {
+    try {
+      const userCredentials = await signInWithEmailAndPassword(
+        auth,
+        data.email,
+        data.password
+      );
+
+      const user = userCredentials.user;
+
+      console.log("User UID:", user.uid);
+      console.log("User Email:", user.email);
+
+      navigation.navigate("MainAppBottomTabs");
+
+    } catch (error: any) {
+
+      let message = "Something went wrong. Please try again.";
+
+      switch (error.code) {
+        case "auth/invalid-email":
+          message = "Invalid email format.";
+          break;
+
+        case "auth/user-not-found":
+          message = "No account found with this email.";
+          break;
+
+        case "auth/wrong-password":
+          message = "Incorrect password.";
+          break;
+
+        case "auth/invalid-credential":
+          message = "Invalid email or password.";
+          break;
+
+        case "auth/too-many-requests":
+          message = "Too many login attempts. Try again later.";
+          break;
+
+        case "auth/network-request-failed":
+          message = "Network error. Check your internet connection.";
+          break;
+        default:
+          message = error?.message || "Unexpected error occurred.";
+          break;
+
+      }
+      console.log("Error : " + message)
+       showMessage({
+        message,
+        type: "danger",
+        icon: "danger",
+        duration: 3000,
+      });
+    }
+  };
   return (
     <SafeAreaView style={styles.container}>
+       <FlashMessage position="center" />
       <Image source={IMAGES.appLogo} style={styles.logo} />
 
       {/* Email */}
