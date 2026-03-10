@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { StyleSheet, Image, SafeAreaView } from "react-native";
+import { StyleSheet, Image } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 import { useForm } from "react-hook-form";
 import { s, vs } from "react-native-size-matters";
@@ -17,6 +17,7 @@ import { sharedPaddingHorizontal } from "../../styles/sharedStyles";
 import { createUserWithEmailAndPassword, AuthError } from "firebase/auth";
 import { auth } from "../../config/firebase";
 import ProgressDialog from "../../components/headers/ProgressDialog";
+import { SafeAreaView } from "react-native-safe-area-context";
 
 type FormData = {
   username: string;

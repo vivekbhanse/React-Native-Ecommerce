@@ -29,7 +29,7 @@ const ProfileScreen = () => {
       // Make sure the screen name matches your stack navigator exactly
       navigation.reset({
         index: 0,
-        routes: [{ name: "SingInScreen" }], 
+        routes: [{ name: "SignInScreen" }], 
       });
     }
   };
