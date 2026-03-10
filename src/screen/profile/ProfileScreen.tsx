@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { View, StyleSheet } from "react-native";
+import { View, StyleSheet, Alert } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 import { s, vs } from "react-native-size-matters";
 
@@ -21,11 +21,29 @@ const ProfileScreen = () => {
 
   // Dummy user data, can be replaced with actual auth user
   const userName = "Vivek";
-
+  const confirmLogout = () => {
+    Alert.alert(
+      "Logout",
+      "Are you sure you want to logout?",
+      [
+        {
+          text: "Cancel",
+          style: "cancel",
+        },
+        {
+          text: "Logout",
+          style: "destructive",
+          onPress: handleLogout,
+        },
+      ],
+      { cancelable: true }
+    );
+  };
   const handleLogout = async () => {
     setLoading(true);
     const success = await logoutUser();
-    setLoading(false);
+    setTimeout(() => {
+      setLoading(false);
 
     if (success) {
       // Navigate to auth flow after logout and clear stack
@@ -33,6 +51,10 @@ const ProfileScreen = () => {
         screen: "SignInScreen",
       })
     }
+    }, 2000);
+
+
+    
   };
 
   return (
@@ -50,7 +72,7 @@ const ProfileScreen = () => {
           onPress={() => navigation.navigate("MyOrdersScreen")}
         />
         <ProfileSectionButton title="Language" />
-        <ProfileSectionButton title="Logout" onPress={handleLogout} />
+        <ProfileSectionButton title="Logout" onPress={confirmLogout} />
       </View>
 
       {/* Show progress dialog when logging out */}

@@ -29,7 +29,7 @@ const SignUpScreen = () => {
   const navigation = useNavigation();
   const [loading, setLoading] = useState(false);
 
-  const { control, handleSubmit } = useForm<FormData>({
+  const { control, handleSubmit, reset } = useForm<FormData>({
     defaultValues: { username: "", email: "", password: "" },
   });
 
@@ -68,12 +68,23 @@ const SignUpScreen = () => {
         message: "Account created successfully!",
         type: "success",
         icon: "success",
+        duration: 2000
       });
 
-      navigation.reset({
-        index: 1,
-        routes: [{ name: "AuthStack" }], 
-      });
+      setTimeout(() => {
+        reset({
+          username: "",
+          email: "",
+          password: "",
+        });
+        navigation.reset({
+          index: 1,
+          routes: [{ name: "AuthStack" }],
+        });
+
+      }, 2000);
+
+
     } catch (error: any) {
       const message = getFirebaseErrorMessage(error);
       console.log("Signup Error:", message);
