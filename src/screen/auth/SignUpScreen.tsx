@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { StyleSheet, Image } from "react-native";
+import { StyleSheet, Image, Platform, ScrollView, KeyboardAvoidingView } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 import { useForm } from "react-hook-form";
 import { s, vs } from "react-native-size-matters";
@@ -95,70 +95,92 @@ const SignUpScreen = () => {
   };
 
   return (
-    <SafeAreaView style={styles.container}>
-      {/* FlashMessage */}
-      <FlashMessage position="top" />
+    <SafeAreaView style={{ flex: 1 }}>
+      <KeyboardAvoidingView
+        style={{ flex: 1 }}
+        behavior={Platform.OS === "ios" ? "padding" : "height"}
+      >
+        <ScrollView
+          contentContainerStyle={styles.container}
+          keyboardShouldPersistTaps="handled"
+        >
+          {/* FlashMessage */}
+          <FlashMessage position="top" />
 
-      {/* Logo */}
-      <Image source={IMAGES.appLogo} style={styles.logo} />
+          {/* Logo */}
+          <Image source={IMAGES.appLogo} style={styles.logo} />
 
-      {/* Username */}
-      <AppTextInputController
-        name="username"
-        control={control}
-        placeholder="User Name"
-        rules={{ required: "User Name is required" }}
-      />
+          {/* Username */}
+          <AppTextInputController
+            name="username"
+            control={control}
+            placeholder="User Name"
+            rules={{ required: "User Name is required" }}
+          />
 
-      {/* Email */}
-      <AppTextInputController
-        name="email"
-        control={control}
-        placeholder="Email"
-        keyboardType="email-address"
-        rules={{
-          required: "Email is required",
-          pattern: { value: /^\S+@\S+$/i, message: "Enter a valid email" },
-        }}
-      />
+          {/* Email */}
+          <AppTextInputController
+            name="email"
+            control={control}
+            placeholder="Email"
+            keyboardType="email-address"
+            rules={{
+              required: "Email is required",
+              pattern: { value: /^\S+@\S+$/i, message: "Enter a valid email" },
+            }}
+          />
 
-      {/* Password */}
-      <AppTextInputController
-        name="password"
-        control={control}
-        placeholder="Password"
-        secureTextEntry
-        rules={{
-          required: "Password is required",
-          minLength: { value: 6, message: "Password must be at least 6 characters" },
-        }}
-      />
+          {/* Password */}
+          <AppTextInputController
+            name="password"
+            control={control}
+            placeholder="Password"
+            secureTextEntry
+            rules={{
+              required: "Password is required",
+              minLength: {
+                value: 6,
+                message: "Password must be at least 6 characters",
+              },
+            }}
+          />
 
-      <AppText style={styles.appName}>Smart E-Commerce</AppText>
+          <AppText style={styles.appName}>Smart E-Commerce</AppText>
 
-      {/* Signup button */}
-      <AppButton title="Create new account" onPress={handleSubmit(onSubmit)} />
+          {/* Signup button */}
+          <AppButton
+            title="Create new account"
+            onPress={handleSubmit(onSubmit)}
+          />
 
-      {/* Go to SignIn */}
-      <AppButton
-        title="Go to Sign In"
-        style={styles.signInButton}
-        textColor={AppColors.primary}
-        onPress={() => navigation.replace("SignInScreen")}
-      />
+          {/* Go to SignIn */}
+          <AppButton
+            title="Go to Sign In"
+            style={styles.signInButton}
+            textColor={AppColors.primary}
+            onPress={() => navigation.replace("SignInScreen")}
+          />
 
-      {/* Custom progress dialog */}
-      <ProgressDialog visible={loading} message="Creating account..." />
+          {/* Progress dialog */}
+          <ProgressDialog visible={loading} message="Creating account..." />
+
+        </ScrollView>
+      </KeyboardAvoidingView>
     </SafeAreaView>
   );
-};
+
+
+
+
+}
 
 export default SignUpScreen;
 
 const styles = StyleSheet.create({
   container: {
-    flex: 1,
+    flexGrow: 1,
     paddingHorizontal: sharedPaddingHorizontal,
+    justifyContent: "center",
   },
   logo: {
     height: s(150),

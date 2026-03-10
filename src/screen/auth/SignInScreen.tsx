@@ -1,4 +1,4 @@
-import { View, StyleSheet, Image } from "react-native";
+import { View, StyleSheet, Image, KeyboardAvoidingView, Platform } from "react-native";
 import { sharedPaddingHorizontal } from "../../styles/sharedStyles";
 import { IMAGES } from "../../constants/images-paths";
 import { s, vs } from "react-native-size-matters";
@@ -18,6 +18,7 @@ import FlashMessage from "react-native-flash-message";
 import { useState } from "react";
 import ProgressDialog from "../../components/headers/ProgressDialog";
 import ExitAppHandler from "../../navigation/ExitAppHandler";
+import { ScrollView } from "react-native-gesture-handler";
 const SignInScreen = () => {
   const navigation = useNavigation();
   const [loading, setLoading] = useState(false);
@@ -97,52 +98,62 @@ const SignInScreen = () => {
     }
   };
   return (
-    <SafeAreaView style={styles.container}>
-       {/* <ExitAppHandler enableExitAlert={true} /> */}
-      <FlashMessage position="center" />
-      <Image source={IMAGES.appLogo} style={styles.logo} />
+    <SafeAreaView style={{ flex: 1 }}>
+      <KeyboardAvoidingView
+        style={{ flex: 1 }}
+        behavior={Platform.OS === "ios" ? "padding" : "height"}
+      >
+        <ScrollView
+          contentContainerStyle={styles.container}
+          keyboardShouldPersistTaps="handled"
+        >
+          <FlashMessage position="center" />
 
-      {/* Email */}
-      <AppTextInputController
-        name="email"
-        control={control}
-        placeholder="Email"
-        keyboardType="email-address"
-        rules={{
-          required: "Email is required",
-          pattern: {
-            value: /^\S+@\S+$/i,
-            message: "Enter a valid email",
-          },
-        }}
-      />
+          <Image source={IMAGES.appLogo} style={styles.logo} />
 
-      {/* Password */}
-      <AppTextInputController
-        name="password"
-        control={control}
-        placeholder="Password"
-        secureTextEntry
-        rules={{
-          required: "Password is required",
-          minLength: {
-            value: 6,
-            message: "Password must be at least 6 characters",
-          },
-        }}
-      />
+          <AppTextInputController
+            name="email"
+            control={control}
+            placeholder="Email"
+            keyboardType="email-address"
+            rules={{
+              required: "Email is required",
+              pattern: {
+                value: /^\S+@\S+$/i,
+                message: "Enter a valid email",
+              },
+            }}
+          />
 
-      <AppText style={styles.appName}>Smart E-Commerce</AppText>
+          <AppTextInputController
+            name="password"
+            control={control}
+            placeholder="Password"
+            secureTextEntry
+            rules={{
+              required: "Password is required",
+              minLength: {
+                value: 6,
+                message: "Password must be at least 6 characters",
+              },
+            }}
+          />
 
-      <AppButton title="Login" onPress={handleSubmit(onSubmit)} />
+          <AppText style={styles.appName}>Smart E-Commerce</AppText>
 
-      <AppButton
-        title="Sign Up"
-        style={styles.registerButton}
-        textColor={AppColors.primary}
-        onPress={() => navigation.replace("SignUpScreen")}
-      />
-      <ProgressDialog visible={loading} message="Logging in..." />
+          <AppButton title="Login" onPress={handleSubmit(onSubmit)} />
+
+          <AppButton
+            title="Sign Up"
+            style={styles.registerButton}
+            textColor={AppColors.primary}
+            onPress={() => navigation.replace("SignUpScreen")}
+          />
+
+          <ProgressDialog visible={loading} message="Logging in..." />
+
+        </ScrollView>
+      </KeyboardAvoidingView>
     </SafeAreaView>
   );
 };
@@ -151,6 +162,7 @@ export default SignInScreen;
 
 const styles = StyleSheet.create({
   container: {
+
     alignItems: "center",
     paddingHorizontal: sharedPaddingHorizontal,
   },
