@@ -1,8 +1,7 @@
 import React, { useState } from "react";
 import { View, StyleSheet } from "react-native";
 import { useNavigation } from "@react-navigation/native";
-import { s } from "react-native-size-matters";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { s, vs } from "react-native-size-matters";
 
 import { sharedPaddingHorizontal } from "../../styles/sharedStyles";
 import { AppColors } from "../../styles/colors";
@@ -11,13 +10,16 @@ import HomeHeader from "../../components/headers/HomeHeader";
 import AppText from "../../components/texts/AppText";
 import ProfileSectionButton from "../../components/buttons/ProfileSectionButton";
 import ProgressDialog from "../../components/headers/ProgressDialog";
-
+import { SafeAreaView } from "react-native-safe-area-context";
 import { logoutUser } from "../../components/utils/logoutUser";
+import FlashMessage from "react-native-flash-message";
+
 
 const ProfileScreen = () => {
   const navigation = useNavigation();
   const [loading, setLoading] = useState(false);
 
+  // Dummy user data, can be replaced with actual auth user
   const userName = "Vivek";
 
   const handleLogout = async () => {
@@ -26,16 +28,16 @@ const ProfileScreen = () => {
     setLoading(false);
 
     if (success) {
-      // Make sure the screen name matches your stack navigator exactly
-      navigation.reset({
-        index: 0,
-        routes: [{ name: "SignInScreen" }], 
-      });
+      // Navigate to auth flow after logout and clear stack
+      navigation.replace("AuthStack", {
+        screen: "SignInScreen",
+      })
     }
   };
 
   return (
     <SafeAreaView style={styles.container}>
+      <FlashMessage position="top" />
       <HomeHeader />
 
       <AppText varient="bold" style={styles.greeting}>
@@ -51,6 +53,7 @@ const ProfileScreen = () => {
         <ProfileSectionButton title="Logout" onPress={handleLogout} />
       </View>
 
+      {/* Show progress dialog when logging out */}
       <ProgressDialog visible={loading} message="Logging out..." />
     </SafeAreaView>
   );

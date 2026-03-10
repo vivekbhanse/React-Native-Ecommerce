@@ -70,8 +70,10 @@ const SignUpScreen = () => {
         icon: "success",
       });
 
-      // Navigate to main app or sign in
-      navigation.navigate("SignInScreen");
+      navigation.reset({
+        index: 1,
+        routes: [{ name: "AuthStack" }], 
+      });
     } catch (error: any) {
       const message = getFirebaseErrorMessage(error);
       console.log("Signup Error:", message);

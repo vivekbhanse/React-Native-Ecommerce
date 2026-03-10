@@ -18,7 +18,7 @@ import FlashMessage from "react-native-flash-message";
 import { useState } from "react";
 import ProgressDialog from "../../components/headers/ProgressDialog";
 import ExitAppHandler from "../../navigation/ExitAppHandler";
-const SingInScreen = () => {
+const SignInScreen = () => {
   const navigation = useNavigation();
   const [loading, setLoading] = useState(false);
   type FormData = {
@@ -140,14 +140,14 @@ const SingInScreen = () => {
         title="Sign Up"
         style={styles.registerButton}
         textColor={AppColors.primary}
-        onPress={() => navigation.replace("SingUpScreen")}
+        onPress={() => navigation.replace("SignUpScreen")}
       />
       <ProgressDialog visible={loading} message="Logging in..." />
     </SafeAreaView>
   );
 };
 
-export default SingInScreen;
+export default SignInScreen;
 
 const styles = StyleSheet.create({
   container: {
