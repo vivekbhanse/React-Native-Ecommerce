@@ -7,40 +7,40 @@ import { Ionicons } from "@expo/vector-icons"
 import { commonStyles } from "../../styles/sharedStyles"
 import { FC } from "react"
 interface ProductCardProps {
-  image: string;
-  title: string;
-  price: string;
-  addToCardPress?: () => void;
+    image: string;
+    title: string;
+    price: string;
+    addToCardPress?: () => void;
 }
 
 const ProductCards: FC<ProductCardProps> = ({
-  image,
-  title,
-  price,
-  addToCardPress,
+    image,
+    title,
+    price,
+    addToCardPress,
 }) => {
     return (
         <View style={styles.container}>
-                <TouchableOpacity style={styles.addToCartButton}
+            <TouchableOpacity style={styles.addToCartButton}
                 onPress={addToCardPress}
                 activeOpacity={0.7}>
-                    <Ionicons name='cart' size={ s(15)} color={AppColors.white}/>
-                </TouchableOpacity>
+                <Ionicons name='cart' size={s(15)} color={AppColors.white} />
+            </TouchableOpacity>
 
             <View style={styles.imageContainer}>
                 <Image style={styles.image} source={{ uri: image }} />
             </View>
 
             <View style={styles.detailsContainer}>
-                 <AppText style={styles.titleText}
-                  numberOfLines={1}
-  ellipsizeMode="tail"
-                 >
+                <AppText style={styles.titleText}
+                    numberOfLines={1}
+                    ellipsizeMode="tail"
+                >
                     {title}
                 </AppText>
 
                 <AppText style={styles.priceText}>
-                    {price+" $"}
+                    {price + " $"}
                 </AppText>
             </View>
         </View>
@@ -56,7 +56,7 @@ const styles = StyleSheet.create({
         backgroundColor: AppColors.background,
         borderRadius: s(10),
         // borderWidth: 1,
-         ...commonStyles.shadow
+        ...commonStyles.shadow
     },
     imageContainer: {
         overflow: "hidden",
@@ -94,10 +94,10 @@ const styles = StyleSheet.create({
         top: 5,
         borderRadius: s(14),
         backgroundColor: AppColors.primary,
-        zIndex:1,
-        justifyContent:'center',
-        alignItems:'center',
-       
+        zIndex: 1,
+        justifyContent: 'center',
+        alignItems: 'center',
+
     }
 })
 export default ProductCards

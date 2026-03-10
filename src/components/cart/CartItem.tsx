@@ -13,14 +13,14 @@ interface CartItemProps {
   itemCount: string | number;
   image: string;
   onDelete: () => void;
-  onIncrease :() =>void;
-  onDecrease : () => void;
+  onIncrease: () => void;
+  onDecrease: () => void;
 }
 
-const CartItem: React.FC<CartItemProps> = ({ title, price, image,itemCount, onDelete, onIncrease , onDecrease }) => {
+const CartItem: React.FC<CartItemProps> = ({ title, price, image, itemCount, onDelete, onIncrease, onDecrease }) => {
   return (
     <View style={styles.container}>
-      
+
       <Image
         style={styles.image}
         source={{ uri: image }}
@@ -31,13 +31,13 @@ const CartItem: React.FC<CartItemProps> = ({ title, price, image,itemCount, onDe
         <AppText style={styles.title}>{title}</AppText>
         <AppText style={styles.price}>{price}</AppText>
         <View style={styles.qtyContainer}>
-        <Pressable style={styles.iconButton} onPress={onIncrease}>
-          <FontAwesome name='plus' size={s(10)} color={AppColors.primary}/>
-        </Pressable>
-        <AppText style={styles.textQty}>{itemCount}</AppText>
-        <Pressable style={styles.iconButton} onPress={onDecrease}>
-          <FontAwesome name='minus' size={s(10)} color={AppColors.primary}/>
-        </Pressable>
+          <Pressable style={styles.iconButton} onPress={onDecrease}>
+            <FontAwesome name='minus' size={s(10)} color={AppColors.primary} />
+          </Pressable>
+          <AppText style={styles.textQty}>{itemCount}</AppText>
+          <Pressable style={styles.iconButton} onPress={onIncrease}>
+            <FontAwesome name='plus' size={s(10)} color={AppColors.primary} />
+          </Pressable>
         </View>
       </View>
 
@@ -62,7 +62,7 @@ const styles = StyleSheet.create({
     paddingBottom: vs(10),
     borderColor: AppColors.blueGray,
     alignItems: "center",
-    
+
   },
 
   image: {
@@ -91,7 +91,7 @@ const styles = StyleSheet.create({
   deleteButton: {
     flexDirection: "row",
     alignItems: "center",
-   
+
   },
 
   deleteText: {
@@ -111,9 +111,9 @@ const styles = StyleSheet.create({
     borderColor: AppColors.blueGray,
     width: s(80),
     paddingVertical: vs(5)
-},
- 
-iconButton: {
+  },
+
+  iconButton: {
     justifyContent: "center",
     alignItems: "center",
     backgroundColor: AppColors.lightGray,
@@ -121,10 +121,10 @@ iconButton: {
     height: s(28),
     width: s(20),
     borderRadius: s(10),
-},
-textQty:{
-  textAlign:"center",
-  flex:1,
-  color:AppColors.primary
-}
+  },
+  textQty: {
+    textAlign: "center",
+    flex: 1,
+    color: AppColors.primary
+  }
 });
