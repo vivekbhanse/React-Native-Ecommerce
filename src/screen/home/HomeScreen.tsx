@@ -12,24 +12,47 @@ import { addItemToCart } from "../../store/reducers/cartSlice";
 import ExitAppHandler from "../../navigation/ExitAppHandler";
 import { getProductsData } from "../../data/dataServices";
 import { useEffect, useState } from "react";
+import ProgressDialog from "../../components/headers/ProgressDialog";
+import FlashMessage, { showMessage } from "react-native-flash-message";
+
 const HomeScreen = () => {
-     const dispatch = useDispatch()
-     const [products,setProducts] = useState([])
+    const dispatch = useDispatch()
+    const [loading, setLoading] = useState(false);
+    const [products, setProducts] = useState([])
     const fetchData = async () => {
-        const data = await getProductsData()
-        // console.log(data)
-        setProducts(data)
-    }
+        setLoading(true);
 
-    useEffect(()=>{
+        try {
+            const data = await getProductsData();
+
+            console.log("Products:", data);
+
+            setProducts(data);
+
+        } catch (error) {
+            console.log("Fetch Products Error:", error);
+
+            showMessage({
+                message: "Failed to load products",
+                type: "danger",
+                icon: "danger",
+            });
+
+        } finally {
+            setLoading(false);
+        }
+    };
+
+    useEffect(() => {
         fetchData();
-    },[])
+    }, []);
 
-   
+
     return (
         <SafeAreaView  >
             {/* <ExitAppHandler enableExitAlert={true} /> */}
             <HomeHeader />
+            <FlashMessage position="top" />
             <View style={{ paddingBottom: s(90) }}>
 
                 <FlatList
@@ -58,6 +81,7 @@ const HomeScreen = () => {
                     }
                     }
                 />
+                <ProgressDialog visible={loading} message="Logging in..." />
             </View>
         </SafeAreaView >
     )

@@ -162,7 +162,6 @@ export default SignInScreen;
 
 const styles = StyleSheet.create({
   container: {
-
     alignItems: "center",
     paddingHorizontal: sharedPaddingHorizontal,
   },
